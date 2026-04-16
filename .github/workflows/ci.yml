@@ -1,0 +1,25 @@
+name: IT Automation CI
+
+on: push
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Run API Health Check
+        run: python scripts/api_health_check.py
+
+      - name: Run Log Monitor
+        run: |
+          echo "ERROR: test error" > sample.log
+          bash scripts/log_monitor.sh

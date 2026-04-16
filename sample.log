@@ -1,0 +1,7 @@
+INFO: Application started successfully
+INFO: User logged in
+ERROR: Database connection failed
+INFO: Processing request
+ERROR: Timeout occurred on API call
+INFO: Request completed
+INFO: User logged out
